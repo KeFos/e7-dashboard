@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { getHeroes } from '../../../api/hero'
 import HeroCard from './HeroCard'
 import { useMemo, useState } from 'react'
-import { useDebouncedValue } from '../../../hooks/useDebounceValue'
+import { useDebouncedValue } from '../../../hooks/useDebouncedValue'
 import HeroSearch from './HeroSearch'
 import type { HeroSearchQueryType } from '../../../models/Hero'
 import {
@@ -18,7 +18,7 @@ import BaseGradeFilter from './filters/BaseGradeFilter'
 import LoadingScreen from '../../ui/LoadingScreen'
 
 const HeroList = () => {
-  const { data, isLoading } = useQuery({ queryKey: ['getHeroes'], queryFn: getHeroes })
+  const { data, isLoading } = useQuery({ queryKey: ['getHeroes'], queryFn: () => getHeroes() })
 
   const [filters, setFilters] = useState<HeroSearchQueryType>({
     name: '',
@@ -37,8 +37,8 @@ const HeroList = () => {
   [data, filters, debouncedName])
 
   return isLoading ? <LoadingScreen/> : data ? (
-      <div className="m-6 flex flex-col gap-y-4">
-        <div className="bg-gray-950 p-4 flex flex-row justify-between items-center">
+      <div className="m-8 flex flex-col gap-y-4">
+        <div className="bg-gray-950 p-4 flex sm:flex-col md:flex-row md:justify-between md:items-center gap-4">
           <div className="flex flex-col">
             <h1 className="text-2xl font-extrabold">Hero List</h1>
             <h4 className="text-sm">Search and filter your roster</h4>
@@ -56,7 +56,7 @@ const HeroList = () => {
         </div>
       </div>
     )
-  : "Oops! Something Unexpected Happened :(!"
+  : 'Oops! Something Unexpected Happened :(!'
 }
 
 export default HeroList

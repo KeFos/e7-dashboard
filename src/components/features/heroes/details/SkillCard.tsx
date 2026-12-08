@@ -4,7 +4,7 @@ import { parseMarkedText } from '../../../../utils/string'
 
 const TEXT_TYPE_COLORS = {
   positive: 'text-blue-300',
-  negative: 'text-red-300',
+  negative: 'text-red-400',
   core: 'text-orange-400',
 } as const
 
@@ -16,10 +16,10 @@ const SkillCard: React.FC<Skill> = ({
       <div className="flex flex-row justify-between">
         <span className="text-lg font-semibold">
           {`${name ?? ''} `}
-          {is_active ? <span className="text-sm text-yellow-600">{'passive '}</span> : null}
+          {is_active ? <span className="text-sm text-yellow-500">{'passive '}</span> : null}
           {can_soulburn ? <span className="text-sm text-blue-400">{`Soulburn: ${soul_cost}`}</span> : null}
         </span>
-        {!is_active ? <span className="font-semibold text-blue-300">{`Cooldown: ${cooldown ?? ''}`}</span> : null}
+        {!is_active ? <span className="text-sm font-semibold text-blue-300">{`Cooldown: ${cooldown ?? ''}`}</span> : null}
       </div>
       {
         description?.split(/\\n|\r\n?|\n/g).map((paragraf, key) =>
