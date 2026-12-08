@@ -1,21 +1,29 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import Navbar from './components/ui/Navbar'
 import { BrowserRouter, Route, Routes } from 'react-router'
-import HeroDetail from './components/features/heroes/HeroDetail'
+import HeroProfile from './components/features/heroes/HeroProfile'
 import HeroList from './components/features/heroes/HeroList'
+import Dashboard from './components/features/dashboard/Dashboard'
+import { useState } from 'react'
+import Footer from './components/ui/Footer'
 
 function App() {
-  const queryClient = new QueryClient()
+  const [queryClient] = useState(() => new QueryClient())
 
   return (
     <QueryClientProvider client={queryClient}>
-      <Navbar/>
       <BrowserRouter>
-        <Routes>
-          <Route path="/" />
-          <Route path="/heroes" element={<HeroList/>} />
-          <Route path="/heroes/:id" element={<HeroDetail/>} />
-        </Routes>
+        <div className="min-h-screen flex flex-col">
+          <Navbar/>
+          <main className="flex-1">
+            <Routes>
+              <Route path="/" element={<Dashboard/>} />
+              <Route path="/heroes" element={<HeroList/>} />
+              <Route path="/heroes/:id" element={<HeroProfile/>} />
+            </Routes>
+          </main>
+          <Footer/>
+        </div>
       </BrowserRouter>
     </QueryClientProvider>
   )

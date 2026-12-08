@@ -31,14 +31,16 @@ export type Hero = {
   name?: string
   zodiac?: keyof typeof ZODIAC_BADGE_COLORS
   gender?: string
-  role?: keyof typeof ROLE_BADGE_COLORS
+  role?: 'knight' | 'mage' | 'ranger' | 'soul weaver' | 'thief' | 'warrior'
   base_grade?: number
   element?: keyof typeof ELEMENT_BADGE_COLORS
   imprint_release?: string
   area_of_imprint?: boolean[]
-  release_value?: number[]
+  release_value?: string[]
   imprint_concentration?: string
-  concentration_value?: number[]
+  concentration_value?: string[]
+  created_at?: string
+  updated_at?: string
 }
 
 export type Skill = {
