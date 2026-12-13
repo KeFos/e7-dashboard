@@ -25,9 +25,9 @@ const SkillCard: React.FC<Skill> = ({
         description?.split(/\\n|\r\n?|\n/g).map((paragraf, key) =>
           <p key={`${name} - ${key}`} className="text-justify">
             {
-              parseMarkedText(paragraf).map(({ text, type }) =>
+              parseMarkedText(paragraf).map(({ text, type }, index) =>
                 type === 'neutral' ? text : (
-                  <span key={text} className={`font-semibold ${TEXT_TYPE_COLORS[type]}`}>
+                  <span key={`${text}-${index}`} className={`font-semibold ${TEXT_TYPE_COLORS[type]}`}>
                     {text}
                   </span>
                 )
