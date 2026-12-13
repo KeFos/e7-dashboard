@@ -1,6 +1,7 @@
 const LoadingScreen = () => (
-  <div className="h-[80dvh] flex flex-row justify-center items-center">
-    <img className="max-w-1/4 h-auto" src="/rnl_clap.webp" alt="loading"/>
+  <div className="flex flex-1 flex-row justify-center items-center">
+    <img src="/rnl_clap.webp" alt="loading"/>
+    <h1 className="text-2xl">Loading...</h1>
   </div>
 )
 
